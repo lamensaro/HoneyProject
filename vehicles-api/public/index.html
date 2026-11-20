@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1ec">
+  <title>Honey | Mobilité & véhicules</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Honey, accueil"><span class="brand-mark">H</span><span>honey<span class="brand-sub">MOBILITY</span></span></a>
+    <div class="status"><span class="status-dot" id="health-dot"></span><span id="health-text">Vérification de la base…</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MADAGASCAR · LIBERTÉ DE MOUVEMENT</p>
+        <h1>La route vous<br><em>appartient.</em></h1>
+        <p class="intro">Trouvez le véhicule idéal et partez à la découverte de Madagascar à votre rythme.</p>
+      </div>
+      <div class="hero-stamp"><span>HONEY</span><strong>Votre route,<br>votre histoire</strong><small>EXPLOREZ SANS LIMITES</small></div>
+    </section>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <div class="section-heading"><div><p class="eyebrow">VOTRE PROCHAINE AVENTURE</p><h2 id="search-title">Quel véhicule recherchez-vous ?</h2></div><span class="panel-icon" aria-hidden="true">↗</span></div>
+      <form id="search-form">
+        <div class="form-grid">
+          <label>Marque<select name="marque"><option value="">Toutes les marques</option></select></label>
+          <label>Type de véhicule<select name="typeVehicule"><option value="">Tous les types</option></select></label>
+          <label>Places minimum<input name="placesMin" type="number" min="1" placeholder="Voyageurs"></label>
+          <label>Loueur<select name="loueur"><option value="">Tous les loueurs</option></select></label>
+          <label>Carburant<select name="carburant"><option value="">Tous</option></select></label>
+          <label>Transmission<select name="transmission"><option value="">Toutes</option></select></label>
+          <label>Consommation maximum<input name="consoMax" type="number" min="0" step="0.1" placeholder="L / 100 km"></label>
+          <label>Prix maximum / jour<input name="prixMax" type="number" min="0" step="0.01" placeholder="Sans limite"></label>
+          <label>Date de départ<input name="dateDebut" type="date"></label>
+          <label>Date de retour<input name="dateFin" type="date"></label>
+          <label>4×4<select name="quatreXQuatre"><option value="">Sans préférence</option><option value="true">Oui</option><option value="false">Non</option></select></label>
+          <label>Avec chauffeur<select name="avecChauffeur"><option value="">Sans préférence</option><option value="true">Oui</option><option value="false">Non</option></select></label>
+        </div>
+        <div class="form-actions"><a class="button button-quiet" href="/?catalogue=1">Voir toutes les données</a><button class="button button-quiet" type="reset">Effacer les filtres</button><button class="button button-primary" type="submit">Trouver un véhicule <span aria-hidden="true">→</span></button></div>
+      </form>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div class="results-heading"><div><p class="eyebrow">VÉHICULES DISPONIBLES</p><h2 id="results-title">Prêts à prendre la route</h2></div><span class="count" id="result-count"></span></div>
+      <div id="message" class="message" role="status">Choisissez vos critères puis lancez une recherche.</div>
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+  </main>
+  <footer><span class="brand-mark">H</span><span>Honey Mobility</span><span class="footer-note">La liberté, en toute simplicité.</span></footer>
+</body>
+</html>

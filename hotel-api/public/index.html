@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Honey | Séjours & hôtels</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Honey, accueil">
+      <span class="brand-mark">H</span>
+      <span>honey<span class="brand-sub">STAYS</span></span>
+    </a>
+    <div class="status"><span class="status-dot" id="health-dot"></span><span id="health-text">Vérification de la base…</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MADAGASCAR · SÉJOURS SUR MESURE</p>
+        <h1>Le bon endroit<br>pour <em>se retrouver.</em></h1>
+        <p class="intro">Explorez des hôtels et des chambres sélectionnés selon votre prochaine destination.</p>
+      </div>
+      <div class="hero-stamp"><span>HONEY</span><strong>Hôtels<br>& séjours</strong><small>VOTRE VOYAGE COMMENCE ICI</small></div>
+    </section>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">TROUVEZ VOTRE SÉJOUR</p><h2 id="search-title">Affinez votre recherche</h2></div>
+        <span class="panel-icon" aria-hidden="true">⌕</span>
+      </div>
+      <form id="search-form">
+        <div class="form-grid">
+          <label>Région<select name="region"><option value="">Toutes les régions</option></select></label>
+          <label>Destination<select name="destination"><option value="">Toutes les destinations</option></select></label>
+          <label>Type d’hôtel<select name="typeHotel"><option value="">Tous les types</option></select></label>
+          <label>Catégorie<select name="categorie"><option value="">Toutes les catégories</option></select></label>
+          <label>Étoiles minimum<select name="etoilesMin"><option value="">Toutes</option></select></label>
+          <label>Capacité minimum<input name="capaciteMin" type="number" min="1" placeholder="Voyageurs"></label>
+          <label>Date du séjour<input name="date" type="date"></label>
+          <label>Prix maximum / nuit<input name="prixMax" type="number" min="0" step="0.01" placeholder="Sans limite"></label>
+          <label class="wide">Équipements <span class="hint">sélection multiple : Ctrl (Windows) ou Cmd (Mac)</span><select name="equipements" multiple size="4"></select></label>
+          <label class="wide">Critères de chambre <span class="hint">sélection multiple : Ctrl (Windows) ou Cmd (Mac)</span><select name="criteres" multiple size="4"></select></label>
+        </div>
+        <div class="form-actions"><a class="button button-quiet" href="/?catalogue=1">Voir toutes les données</a><button class="button button-quiet" type="reset">Effacer les filtres</button><button class="button button-primary" type="submit">Rechercher les séjours <span aria-hidden="true">→</span></button></div>
+      </form>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div class="results-heading"><div><p class="eyebrow">SÉLECTION HONEY</p><h2 id="results-title">Votre prochaine escapade</h2></div><span class="count" id="result-count"></span></div>
+      <div id="message" class="message" role="status">Choisissez vos critères puis lancez une recherche.</div>
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+  </main>
+  <footer><span class="brand-mark">H</span><span>Honey Stays</span><span class="footer-note">Des voyages qui ont du sens.</span></footer>
+</body>
+</html>

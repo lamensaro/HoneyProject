@@ -1,0 +1,20 @@
+{
+  "name": "honey-search-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST pour les recherches d'hôtels et de véhicules Honey",
+  "scripts": {
+    "start:hotel": "node hotel-api/server.js",
+    "start:vehicles": "node vehicles-api/server.js",
+    "test": "node --test api.test.js",
+    "test:integration": "node --test db-integration.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.0"
+  }
+}
