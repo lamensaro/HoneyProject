@@ -83,3 +83,19 @@ Les résultats hôtels affichent le tarif, la formule et les dates de saison.
 Les résultats véhicules affichent le tarif journalier, la période tarifaire,
 les dates de validité et le kilométrage inclus. Les tests d'intégration
 nécessitent les deux bases initialisées avec les scripts SQL du projet.
+
+## Données pour le module de cotation
+
+Les endpoints de recherche sont les points d'entrée du module de cotation. Ils
+transmettent dans `data` les lignes retournées par les procédures SQL, sans
+calculer de total :
+
+- Hôtels : `code_hotel`, `code_chambre`, `date_debut`, `date_fin`, `formule`,
+  `prix_nuit` et `devise`. La date de recherche sélectionne une saison tarifaire.
+- Véhicules : `code_vehicule`, `date_debut`, `date_fin`, `prix_jour`,
+  `devise` et `km_inclus`. La date de début sélectionne une période tarifaire ;
+  la plage complète est contrôlée vis-à-vis des indisponibilités.
+
+Le module peut utiliser les codes externes pour identifier l'offre à coter et
+les prix unitaires pour calculer son montant selon ses propres règles
+(nombre de nuits ou de jours, quantités et éventuels frais).
